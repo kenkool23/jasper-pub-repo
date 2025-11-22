@@ -1,0 +1,22 @@
+# Development environment values
+replicaCount: 1
+
+image:
+  tag: "amd64" 
+  pullPolicy: Never
+
+satellite:
+  name: "dev-satellite"
+  destination: "dev-location"
+
+resources:
+  limits:
+    cpu: 300m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+cronjob:
+  enabled: true
+  schedule: "*/2 * * * *"

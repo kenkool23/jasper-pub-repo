@@ -1,0 +1,35 @@
+{{- if .Values.cronjob.enabled }}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "satellite-service.fullname" . }}-status-monitor
+  labels:
+    {{- include "satellite-service.labels" . | nindent 4 }}
+spec:
+  schedule: {{ .Values.cronjob.schedule | quote }}
+  successfulJobsHistoryLimit: {{ .Values.cronjob.successfulJobsHistoryLimit }}
+  failedJobsHistoryLimit: {{ .Values.cronjob.failedJobsHistoryLimit }}
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: status-checker
+            image: "{{ .Values.cronjob.image.repository }}:{{ .Values.cronjob.image.tag }}"
+            command:
+            - /bin/sh
+            - -c
+            - |
+              echo "=== Status Check: $(date) ==="
+              
+              RESPONSE=$(curl -s http://{{ include "satellite-service.fullname" . }}/satellite/status)
+              echo "Response: $RESPONSE"
+              
+              # Bonus: Basic health analysis
+              if echo "$RESPONSE" | grep -q "Operational"; then
+                echo "Status: HEALTHY ✅"
+              else
+                echo "Status: CHECK NEEDED ⚠️"
+              fi
+{{- end }}

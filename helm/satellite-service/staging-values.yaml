@@ -1,0 +1,22 @@
+# Staging environment values
+replicaCount: 2
+
+image:
+  tag: "amd64"
+
+satellite:
+  name: "staging-satellite"
+  destination: "staging-environment"
+
+resources:
+  limits:
+    cpu: 600m
+    memory: 768Mi
+  requests:
+    cpu: 300m
+    memory: 384Mi
+
+# Cronjob runs every 3 minutes in staging
+cronjob:
+  enabled: true
+  schedule: "*/3 * * * *"

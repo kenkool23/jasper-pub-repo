@@ -1,0 +1,20 @@
+# Production environment values
+replicaCount: 3
+image:
+  tag: "amd64"
+
+satellite:
+  name: "prod-satellite"
+  destination: "production-datacenter"
+resources:
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+  requests:
+    cpu: 500m
+    memory: 512Mi
+
+# Cronjob runs every 5 minutes in production
+cronjob:
+  enabled: true
+  schedule: "*/5 * * * *"

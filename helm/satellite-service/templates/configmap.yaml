@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "satellite-service.fullname" . }}-config
+  labels:
+    {{- include "satellite-service.labels" . | nindent 4 }}
+data:
+  SATELLITE_NAME: {{ .Values.satellite.name | quote }}
+  SATELLITE_DESTINATION: {{ .Values.satellite.destination | quote }}
